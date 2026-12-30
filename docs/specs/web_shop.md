@@ -67,6 +67,11 @@ All ids below are prefixed `website_sale.` in the XML (`addons/website_sale/temp
 - Optional blocks are inheriting templates toggled with `active`, and pages test them with `is_view_active` (`addons/website_sale/templates/shop_page_templates.xml:583`, `addons/website_sale/templates/product_page_templates.xml:631`). Your override must still work when they are on; the boxed CTA renders the price a second time (`addons/website_sale/templates/product_page_templates.xml:631`).
 - The product page also has a specifications section added by `website_sale.product_attributes_body` (`addons/website_sale/templates/product_page_templates.xml:1443`).
 
+## Take Ownership additions
+
+- The product page shows the condition grade and battery health under the product name, and the photo credit under the product details (`addons/take_ownership/views/website_sale_templates.xml`).
+- The theme is unchanged. Sample devices and eCommerce categories are demo data, described in [Take Ownership](take_ownership.md) (`addons/take_ownership/data/product_demo.xml`).
+
 ## Extending from a custom addon
 
 Depend on website_sale in your manifest, list your XML under `data`, and inherit the template, as in this example (anchor source: `addons/website_sale/templates/product_page_templates.xml:486`).

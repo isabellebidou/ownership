@@ -98,6 +98,11 @@ Base views are in `addons/product/views/product_template_views.xml` and `addons/
 - `stock`: replaces the `tracking_and_qty_no_stock` block on the shared form and the `on_hand_qty_kanban` block on the template kanban, and edits the template list and search (`addons/stock/views/product_views.xml:170`, `addons/stock/views/product_views.xml:243`).
 - `website_sale`: extends the search, the lists and the template and variant forms, and adds a primary kanban for its own action (`addons/website_sale/views/product_views.xml:70`).
 
+## Take Ownership fields
+
+- `addons/take_ownership/models/product_template.py` adds `condition_grade`, `battery_health` and `photo_credit` to the template.
+- `addons/take_ownership/views/product_views.xml` puts them on the forms, lists, kanban cards and search. Rules and view list are in [Take Ownership](take_ownership.md).
+
 ## Extend from a custom addon
 
 - Add fields with `_inherit = 'product.template'`; depend on `product`, plus `sale` or `website_sale` if you touch their views (`addons/sale/models/product_template.py:12`).
@@ -132,6 +137,7 @@ uv run python odoo-bin -c odoo.conf -u product --test-tags /product:TestVariants
 
 ## Pitfalls
 
+- A form for goods cannot be saved without a condition grade, including in tests that use `Form` on a database with the shop's addon (`addons/take_ownership/views/product_views.xml`, `odoo/tests/form.py:27`).
 - `type` = `product` and `detailed_type` do not exist; use `consu` with `is_storable` (`addons/product/models/product_template.py:74`).
 - Packaging is `uom_ids` on the template, with per-variant barcodes in `product.uom`; there is no `product.packaging` (`addons/product/models/product_template.py:171`, `addons/product/models/product_uom.py`).
 - `uom_id` is the single product unit; changing it rewrites the unit on existing records instead of converting quantities (`addons/product/models/product_template.py:848`).

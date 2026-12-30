@@ -71,6 +71,8 @@ registry.category("fields").add("my_widget", { component: MyField, supportedType
 
 ## Theming the back office only
 
+`addons/take_ownership/__manifest__.py` themes this repo's back office this way, with its files in `addons/take_ownership/static/src/scss`. The values are listed in [Take Ownership](take_ownership.md).
+
 Put the variables in your addon and insert them into `web.assets_backend`, before the file that defines the defaults (`addons/web/__manifest__.py:367`). Do not use `web._assets_primary_variables`: it is also part of the website and report bundles (`addons/web/__manifest__.py:374`, `addons/web/__manifest__.py:244`).
 
 This manifest fragment follows the directive format of `odoo/addons/base/models/ir_asset.py`:
@@ -113,7 +115,7 @@ $o-btns-bs-override: ("primary": (
 - The browser `theme-color` is hard-coded and needs a QWeb inherit of the bootstrap template (`addons/web/views/webclient_templates.xml:280`).
 - The login page is not the back office: it uses the frontend bundle (`addons/web/__manifest__.py:159`).
 - This project's brand values are in `.claude/skills/brand/SKILL.md`.
-- This override recipe was derived from the asset resolver (`odoo/addons/base/models/ir_asset.py:151`), not compiled; check the result in a browser.
+- The fragments above are illustrations; the working files are in `addons/take_ownership/static/src/scss`.
 
 ## Dark mode
 

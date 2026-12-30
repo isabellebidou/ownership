@@ -21,12 +21,12 @@ db_user = odoo
 data_dir = .odoo-data
 ```
 
-Install the packages and create the shop database with the web shop and demo data (`README.md`, `requirements.txt`):
+Install the packages and create the shop database with the web shop, the shop's own addon and demo data (`README.md`, `requirements.txt`, `addons/take_ownership/__manifest__.py`):
 
 ```
 uv venv --python 3.12
 uv pip install -r requirements.txt
-uv run python odoo-bin -c odoo.conf -i website_sale --with-demo --stop-after-init
+uv run python odoo-bin -c odoo.conf -i take_ownership --with-demo --stop-after-init
 ```
 
 ## Run
@@ -46,6 +46,12 @@ Add a new addon to the database with `-i`, and apply later changes to its Python
 ```
 uv run python odoo-bin -c odoo.conf -i <addon> --stop-after-init
 uv run python odoo-bin -c odoo.conf -u <addon> --stop-after-init
+```
+
+To add `take_ownership` to an existing database, pass `--with-demo`. Without it the sample devices are not loaded, even on a database that has demo data, and a later `-u` does not add them (`odoo/modules/loading.py:213`, `docs/specs/take_ownership.md`):
+
+```
+uv run python odoo-bin -c odoo.conf -i take_ownership --with-demo --stop-after-init
 ```
 
 ## Test
