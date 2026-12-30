@@ -80,10 +80,10 @@ uv venv --python 3.12
 uv pip install -r requirements.txt
 ```
 
-Create the shop's database with the web shop and Odoo's demo data. This takes a few minutes:
+Create the shop's database with the web shop, the shop's own addon and demo data. This takes a few minutes:
 
 ```
-uv run python odoo-bin -c odoo.conf -i website_sale --with-demo --stop-after-init
+uv run python odoo-bin -c odoo.conf -i take_ownership --with-demo --stop-after-init
 ```
 
 Start Odoo, then open http://localhost:8069 and sign in with `admin` as the email and the password:

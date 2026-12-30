@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.common.form.inherit.take_ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="condition_grade" widget="take_ownership_grade_badge"
+                    class="w-auto fs-5" readonly="1" required="type == 'consu'"
+                    invisible="type != 'consu'"/>
+            </field>
+            <field name="type" position="after">
+                <field name="condition_grade" required="type == 'consu'"
+                    invisible="type != 'consu'"/>
+                <label for="battery_health" invisible="type != 'consu'"/>
+                <div name="battery_health" class="d-flex align-items-center gap-3"
+                    invisible="type != 'consu'">
+                    <field name="battery_health" class="o_take_ownership_battery_input"/>
+                    <field name="battery_health" widget="progressbar" readonly="1"
+                        invisible="battery_health == 0"/>
+                </div>
+                <field name="photo_credit" placeholder="Author, license and source of the photo"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_product_view_form_normalized" model="ir.ui.view">
+        <field name="name">product.product.view.form.normalized.inherit.take_ownership</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_view_form_normalized"/>
+        <field name="arch" type="xml">
+            <field name="list_price" position="after">
+                <field name="type" invisible="1"/>
+                <field name="condition_grade" required="type == 'consu'"
+                    invisible="type != 'consu'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_tree_view" model="ir.ui.view">
+        <field name="name">product.template.product.list.inherit.take_ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="condition_grade" widget="take_ownership_grade_badge"
+                    readonly="1" optional="show"/>
+                <field name="battery_health" widget="progressbar" readonly="1"
+                    invisible="battery_health == 0" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_product_tree_view" model="ir.ui.view">
+        <field name="name">product.product.list.inherit.take_ownership</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="condition_grade" widget="take_ownership_grade_badge"
+                    readonly="1" optional="show"/>
+                <field name="battery_health" widget="progressbar" readonly="1"
+                    invisible="battery_health == 0" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_kanban_view" model="ir.ui.view">
+        <field name="name">product.template.product.kanban.inherit.take_ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <field name="product_properties" position="before">
+                <field name="condition_grade" widget="take_ownership_grade_badge"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_kanban_view" model="ir.ui.view">
+        <field name="name">product.product.kanban.inherit.take_ownership</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_kanban_view"/>
+        <field name="arch" type="xml">
+            <div name="on_hand_qty_kanban" position="before">
+                <field name="condition_grade" widget="take_ownership_grade_badge"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.take_ownership</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="favorites" position="before">
+                <filter string="Grade A" name="grade_a" domain="[('condition_grade', '=', 'a')]"/>
+                <filter string="Grade B" name="grade_b" domain="[('condition_grade', '=', 'b')]"/>
+                <filter string="Grade C" name="grade_c" domain="[('condition_grade', '=', 'c')]"/>
+                <filter string="Parts" name="grade_parts" domain="[('condition_grade', '=', 'parts')]"/>
+                <separator/>
+            </filter>
+            <filter name="group_by_type" position="before">
+                <filter string="Condition Grade" name="group_by_condition_grade"
+                    context="{'group_by': 'condition_grade'}"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

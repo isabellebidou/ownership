@@ -1,0 +1,13 @@
+$-grade-colors: (
+    "a": ($o-take-ownership-sea-green, $o-take-ownership-midnight),
+    "b": ($o-take-ownership-marigold, $o-take-ownership-midnight),
+    "c": ($o-take-ownership-coral, $o-take-ownership-midnight),
+    "parts": ($o-take-ownership-midnight, #FFFFFF),
+);
+
+@each $-grade, $-colors in $-grade-colors {
+    .o_take_ownership_grade_#{$-grade} {
+        background-color: nth($-colors, 1);
+        color: nth($-colors, 2);
+    }
+}

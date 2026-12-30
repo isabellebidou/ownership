@@ -1,0 +1,29 @@
+// Numbers and identifiers
+.o_field_monetary,
+.o_field_integer,
+.o_field_float,
+.o_list_number,
+.o_field_progressbar,
+.o_pivot_cell_value,
+.o_field_widget[name="default_code"],
+.o_field_widget[name="barcode"] {
+    font-family: $o-font-family-monospace;
+}
+
+// Rounded panels without outlines
+.o_form_view .o_form_sheet,
+.o_kanban_renderer .o_kanban_record {
+    border: 0;
+    border-radius: $o-border-radius-xl;
+}
+
+// Sea Green and Odoo's teal are too light or off brand for these
+.odoo-editor-editable a:not(.btn),
+.o_field_html a:not(.btn) {
+    color: $o-take-ownership-midnight;
+    text-decoration: underline;
+}
+
+.o-form-buttonbox .oe_stat_button {
+    --o-stat-text-color: #{$o-take-ownership-midnight};
+}

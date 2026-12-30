@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="product_title" inherit_id="website_sale.product_title">
+        <xpath expr="//h1[@t-field='product.name']" position="after">
+            <dl t-if="product.condition_grade or product.battery_health"
+                class="o_take_ownership_condition mb-3">
+                <div t-if="product.condition_grade" class="d-flex gap-2">
+                    <dt>Condition</dt>
+                    <dd class="mb-0"><span t-field="product.condition_grade"/></dd>
+                </div>
+                <div t-if="product.battery_health" class="d-flex gap-2">
+                    <dt>Battery health</dt>
+                    <dd class="mb-0"><t t-out="product.battery_health"/>%</dd>
+                </div>
+            </dl>
+        </xpath>
+    </template>
+
+    <template id="product" inherit_id="website_sale.product">
+        <xpath expr="//div[@id='o_wsale_product_details_content']" position="inside">
+            <div t-if="not is_html_empty(product.photo_credit)"
+                t-field="product.photo_credit"
+                class="o_take_ownership_photo_credit small text-muted"/>
+        </xpath>
+    </template>
+
+</odoo>

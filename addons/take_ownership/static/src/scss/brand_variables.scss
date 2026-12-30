@@ -1,0 +1,57 @@
+// Take Ownership brand. Loaded before Odoo's primary variables, so these
+// values win over the `!default` ones there.
+$o-take-ownership-sea-green: #06D6A0;
+$o-take-ownership-marigold: #FFC145;
+$o-take-ownership-coral: #F78C6B;
+$o-take-ownership-cerulean: #118AB2;
+$o-take-ownership-raspberry: #EF476F;
+$o-take-ownership-midnight: #073B4C;
+$o-take-ownership-page: #F0F4F5;
+
+$o-brand-odoo: $o-take-ownership-midnight;
+$o-brand-primary: $o-take-ownership-sea-green;
+// Sea Green is too light for small text on white
+$o-action: $o-take-ownership-midnight;
+$o-main-link-color: $o-take-ownership-midnight;
+$o-main-text-color: $o-take-ownership-midnight;
+$o-main-headings-color: $o-take-ownership-midnight;
+
+$o-success: $o-take-ownership-sea-green;
+$o-info: $o-take-ownership-cerulean;
+$o-warning: $o-take-ownership-marigold;
+$o-danger: $o-take-ownership-raspberry;
+
+$o-theme-text-colors: (
+    "primary": $o-take-ownership-midnight,
+    "success": darken($o-take-ownership-sea-green, 22%),
+    "info": darken($o-take-ownership-cerulean, 8%),
+    "warning": darken($o-take-ownership-marigold, 38%),
+    "danger": darken($o-take-ownership-raspberry, 15%),
+);
+
+$o-webclient-background-color: $o-take-ownership-page;
+$o-kanban-background: $o-take-ownership-page;
+$o-navbar-badge-color: $o-take-ownership-midnight;
+$o-navbar-badge-text-shadow: none;
+
+$o-font-family-sans-serif: ("Instrument Sans", sans-serif);
+$o-headings-font-family: ("Instrument Sans", sans-serif);
+$o-font-family-monospace: ("JetBrains Mono", monospace);
+
+// Primary buttons have Midnight text instead of white
+$o-btns-bs-override: (
+    "primary": (
+        background: $o-brand-primary,
+        border: $o-brand-primary,
+        color: $o-take-ownership-midnight,
+        hover-background: darken($o-brand-primary, 6%),
+        hover-border: darken($o-brand-primary, 6%),
+        hover-color: $o-take-ownership-midnight,
+        active-background: mix($o-brand-primary, #FFFFFF, 30%),
+        active-border: $o-brand-primary,
+        active-color: $o-take-ownership-midnight,
+        disabled-background: $o-brand-primary,
+        disabled-border: $o-brand-primary,
+        disabled-color: $o-take-ownership-midnight,
+    ),
+);

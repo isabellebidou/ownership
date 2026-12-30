@@ -1,0 +1,23 @@
+@font-face {
+    font-family: "Instrument Sans";
+    src: url("/take_ownership/static/fonts/instrument_sans.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Instrument Sans";
+    src: url("/take_ownership/static/fonts/instrument_sans_italic.ttf") format("truetype");
+    font-weight: 400 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/take_ownership/static/fonts/jetbrains_mono.ttf") format("truetype");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
